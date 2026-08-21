@@ -9,6 +9,7 @@ import MethodChannel, {
 import MethodCall from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodCall';
 import deviceInfo from '@ohos.deviceInfo';
 import HashMap from '@ohos.util.HashMap';
+import { BusinessError } from '@ohos.base';
 
 /** DeviceInfoPlusPlugin **/
 export default class DeviceInfoPlusPlugin implements FlutterPlugin, MethodCallHandler {
@@ -77,10 +78,17 @@ export default class DeviceInfoPlusPlugin implements FlutterPlugin, MethodCallHa
       result.success(infoMap)
     }
     else if (call.method == "getAccessUDIDInfo") {
-      let infoMap: HashMap<string, ESObject> = new HashMap<string, ESObject>();
-      infoMap.set('serial', deviceInfo.serial);
-      infoMap.set('udid', deviceInfo.udid);
-      result.success(infoMap)
+      try {
+        let infoMap: HashMap<string, ESObject> = new HashMap<string, ESObject>();
+        infoMap.set('serial', deviceInfo.serial);
+        infoMap.set('udid', deviceInfo.udid);
+        result.success(infoMap)
+      } catch (e) {
+        // serial/udid require ohos.permission.sec.ACCESS_UDID and throw on
+        // normal apps. Always complete MethodResult so the Dart Future cannot hang.
+        let err = e as BusinessError;
+        result.error(err.code.toString(), err.message)
+      }
     }
     else {
       result.notImplemented()
@@ -88,6 +96,6 @@ export default class DeviceInfoPlusPlugin implements FlutterPlugin, MethodCallHa
   }
 
   isEmulator(infoMap: HashMap<string, ESObject>): Boolean {
-    return infoMap.hasValue('emulator') || deviceInfo.versionId.includes('emulator') || deviceInfo.displayVersion.includes('emulator');
+    return infoMap.hasKey('emulator') || deviceInfo.versionId.includes('emulator') || deviceInfo.displayVersion.includes('emulator');
   }
 }
