@@ -268,6 +268,7 @@ class OhosDeviceInfo extends BaseDeviceInfo {
       'buildTime': buildTime,
       'buildRootHash': buildRootHash,
       // 'udid': udid,
+      'odid': odid,
       'distributionOSName': distributionOSName,
       'distributionOSVersion': distributionOSVersion,
       'distributionOSApiVersion': distributionOSApiVersion,
