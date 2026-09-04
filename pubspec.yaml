@@ -1,6 +1,6 @@
 name: device_info_plus_ohos
 description: OpenHarmony implementation of the device_info_plus plugin.
-version: 0.0.8
+version: 0.0.9
 repository: https://github.com/harmonycandies/device_info_plus_ohos
 topics:
   - device-info
@@ -10,16 +10,16 @@ topics:
   - openharmony
 
 environment:
-  sdk: '>=2.19.6 <3.0.0'
+  sdk: '>=2.19.6 <4.0.0'
   flutter: ">=3.7.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  device_info_plus_platform_interface: ^7.0.0
-  flutter_lints: ^2.0.0
-    
+  device_info_plus_platform_interface: '>=7.0.0 <9.0.0'
+
 dev_dependencies:
+  flutter_lints: ^2.0.0
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
